@@ -1,0 +1,10 @@
+{
+  "name": "ExamplePlugin",
+  "display_name": "Example Plugin",
+  "description": "Writes a startup message to the Pixelorama log when enabled.",
+  "author": "AllHailSeizure",
+  "version": "0.1",
+  "supported_api_versions": [10],
+  "license": "MIT",
+  "nodes": ["Main.tscn"]
+}
