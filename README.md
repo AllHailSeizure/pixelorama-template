@@ -7,7 +7,7 @@ A GitHub template for a Pixelorama 1.2.4 extension. The included example writes 
 1. On GitHub, choose **Use this template → Create a new repository**. Name the new repo and clone it.
 2. Before opening the project in Godot, rename `src/Extensions/ExamplePlugin/` to your plugin ID. For example, use `src/Extensions/EZGradient/` for EZGradient.
 3. In that folder's `extension.json`, set `name` to the exact folder name. Set `display_name` to the name artists should see, then update the description and author.
-4. Open `project.godot` in Godot to edit the extension. Pixelorama loads `Main.tscn` when the extension is enabled. Register tools or menus in `Main.gd` and remove them in `_exit_tree()`.
+4. Open `project.godot` in Godot and commit the `.uid` files the editor generates in your new repo. Pixelorama loads `Main.tscn` when the extension is enabled. Register tools or menus in `Main.gd` and remove them in `_exit_tree()`.
 
 ## Build and Install
 
