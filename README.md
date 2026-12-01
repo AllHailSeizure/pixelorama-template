@@ -32,3 +32,5 @@ GitHub Actions builds the ZIP and PCK and starts the ZIP in Pixelorama 1.2.4. Th
 ## Releasing
 
 In GitHub, open **Actions → Release → Run workflow**, choose the repository's default branch, and enter a version tag such as `v0.1`. The workflow requires passing CI for that commit, builds the ZIP and PCK, creates the tag, and publishes both packages with their SHA-256 checksums. Use the PCK and its checksum for the Pixelorama Extension Explorer catalog.
+
+To enable catalog updates in a plugin repo, create a `catalog` branch with an `extension_repository.md` containing one plugin entry. The release workflow refreshes that entry from the latest published PCK while keeping your tags. **Actions → Refresh extension catalog** can refresh it on demand.
