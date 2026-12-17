@@ -43,13 +43,14 @@ jobs:
             echo '::error::Enter a valid version tag starting with v, for example v0.1.'
             exit 1
           fi
-          conclusion="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml \
-            --branch "$DEFAULT_BRANCH" --event push --commit "$GITHUB_SHA" --limit 1 \
-            --json conclusion --jq '.[0].conclusion // empty')"
-          if [[ "$conclusion" != success ]]; then
-            echo "::error::This commit needs a successful CI run from a push to $DEFAULT_BRANCH. Rerun after CI passes."
+          run_id="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml \
+            --branch "$DEFAULT_BRANCH" --commit "$GITHUB_SHA" --json databaseId,event \
+            --jq '[.[] | select(.event == "push" or .event == "workflow_dispatch")][0].databaseId // empty')"
+          if [[ -z "$run_id" ]]; then
+            echo "::error::No CI run was found for $GITHUB_SHA. Run CI on the default branch, then retry this release."
             exit 1
           fi
+          gh run watch "$run_id" --exit-status --interval 15
 
       - name: Install Godot 4.7.1
         shell: bash
