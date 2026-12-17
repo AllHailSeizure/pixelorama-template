@@ -8,7 +8,7 @@ import re
 import subprocess
 from itertools import count
 from urllib.parse import quote, urlsplit
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 
 CATALOG = "extension_repository.md"
@@ -19,7 +19,16 @@ def read_file(response):
 
 
 def public_api(path):
-    with urlopen(f"https://api.github.com/{path}", timeout=20) as response:
+    headers = {}
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers = {
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+        }
+    request = Request(f"https://api.github.com/{path}", headers=headers)
+    with urlopen(request, timeout=20) as response:
         return json.load(response)
 
 
